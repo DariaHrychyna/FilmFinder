@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Зв'яжіться з нами</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="contact-page">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="profile.html" class="nav-profile-link">
+                    <span class="nav-profile-bold">ОСОБИСТИЙ КАБІНЕТ</span>
+                    <span class="nav-profile-regular">користувача</span>
+                    <span class="nav-profile-bold">КВІТОСЛАВА</span>
+                </a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="GET">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Пошук...">
+                <button type="submit" title="Шукати">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="contact-main">
+        <section class="contact-container" aria-labelledby="contactTitle">
+            <h1 id="contactTitle" class="contact-title">Зв'яжіться з нами</h1>
+            <p class="contact-subtitle">Маєте питання чи пропозиції? Напишіть нам:</p>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <input
+                    type="text"
+                    class="contact-subject-input"
+                    id="contactSubjectInput"
+                    name="subject"
+                    placeholder="Тема"
+                    aria-label="Тема"
+                    required
+                >
+
+                <textarea
+                    class="contact-message-textarea"
+                    id="contactMessageInput"
+                    name="message"
+                    placeholder="Повідомлення"
+                    aria-label="Повідомлення"
+                    required
+                ></textarea>
+
+                <button type="submit" class="contact-submit-btn" id="contactSubmitBtn">Надіслати</button>
+
+                <p class="contact-status-msg" id="contactStatusMsg" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ'ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const subjectInput = document.getElementById('contactSubjectInput');
+            const messageInput = document.getElementById('contactMessageInput');
+            const statusMsg = document.getElementById('contactStatusMsg');
+
+            if (!form || !subjectInput || !messageInput || !statusMsg) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = subjectInput.value.trim();
+                const message = messageInput.value.trim();
+
+                if (!subject || !message) {
+                    statusMsg.textContent = 'Будь ласка, заповніть тему та текст повідомлення.';
+                    statusMsg.className = 'contact-status-msg is-error';
+                    return;
+                }
+
+                const savedMessages = JSON.parse(localStorage.getItem('ff_contact_messages') || '[]');
+                savedMessages.push({
+                    subject,
+                    message,
+                    sentAt: new Date().toISOString()
+                });
+                localStorage.setItem('ff_contact_messages', JSON.stringify(savedMessages));
+
+                subjectInput.value = '';
+                messageInput.value = '';
+                statusMsg.textContent = 'Дякуємо! Ваше повідомлення надіслано.';
+                statusMsg.className = 'contact-status-msg is-success';
+            });
+        });
+    </script>
+    
+</body>
+</html>

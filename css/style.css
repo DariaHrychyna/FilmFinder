@@ -1,0 +1,1547 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+:root {
+    --bg-main: #DAE3F7;
+    --text-dark: #292331;
+    --text-white: #FFFFFF;
+    --border-primary: #32166C;
+    --border-search: #000000;
+    --block-badge: #7E4E0C;
+    --header-footer-bg: #2F3EAF;
+    --toggle-bg: #E9FAEA;
+    --toggle-circle: #26A332;
+    --logo-outline: #AB72FA;
+    --heart-active: #DA0000;
+    --bookmark-active: #FFD700;
+    --hover-gradient: linear-gradient(135deg, #2664FF 0%, #73C6E2 50%, #D860E3 100%);
+    --hover-shadow: 0 4px 4px rgba(0, 0, 0, 0.3);
+    --ease-anim: ease-in 300ms;
+    --radius: 8px;
+    --gap: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ================= ХЕДЕР ================= */
+.site-header {
+    width: 100%;
+    min-height: 112px;
+    background-color: var(--header-footer-bg);
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1440px;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo-link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius);
+    flex-shrink: 0;
+}
+
+.logo-link.home-active {
+    outline: 3px solid var(--logo-outline);
+}
+
+.logo-link img {
+    height: 92px;
+    width: auto;
+    display: block;
+    border-radius: var(--radius);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.main-nav a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px; /* підганяється під ширину найдовшого пункту в нормальному стані */
+    padding: 4px 8px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text-white);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform var(--ease-anim), font-weight var(--ease-anim);
+}
+
+/* Для пункту з переносом рядка ("ДОБІРКИ ТА\nРЕКОМЕНДАЦІЇ") дозволяємо 2 рядки */
+.main-nav a[href="collections.html"] {
+    white-space: normal;
+    min-width: 175px;
+}
+
+.main-nav a[href="profile.html"] {
+    min-width: 210px;
+}
+
+.main-nav a:hover {
+    font-weight: 900;
+    transform: scale(1.125);
+    background-image: linear-gradient(90deg, #E5D3FF 25%, #F7E0FF 50%, #DDD5FF 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Міні-пошук у хедері */
+.header-search-form {
+    position: relative;
+    width: 340px;
+    max-width: 340px;
+    min-width: 240px;
+    height: 52px;
+    flex: 0 1 340px;
+    border-radius: 26px;
+    transition: box-shadow var(--ease-anim);
+}
+
+.header-search-form:hover,
+.header-search-form:focus-within {
+    box-shadow: var(--hover-shadow);
+}
+
+.header-search-form input {
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    border: 2px solid var(--border-search);
+    padding: 0 46px 0 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    outline: none;
+    background: #FFFFFF;
+}
+
+.header-search-form button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+/* Перемикач 60x30, кружок 27x24 */
+.filter-toggle-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    width: 185px;
+    flex-shrink: 0;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 60px;
+    height: 31px;
+    cursor: pointer;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 999px;
+    transition: background-color var(--ease-anim);
+}
+
+.toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 24px;
+    top: 2px;
+    left: 3px;
+    background-color: #3C3837;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    transition: transform var(--ease-anim), background-color var(--ease-anim);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--toggle-bg);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    background-color: var(--toggle-circle);
+    transform: translateX(25px);
+}
+
+.toggle-label {
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.2;
+}
+
+/* Підказка 180x148 під перемикачем при наведенні */
+.filter-tooltip {
+    position: fixed;
+    width: 180px;
+    height: 148px;
+    padding: 12px 12px 10px;
+    background-color: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.22;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity var(--ease-anim), transform var(--ease-anim), visibility var(--ease-anim);
+}
+
+.filter-tooltip.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.filter-tooltip::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 13px solid #000000;
+}
+
+.filter-tooltip::after {
+    content: "";
+    position: absolute;
+    top: -10.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8.5px solid transparent;
+    border-right: 8.5px solid transparent;
+    border-bottom: 11px solid #FFFFFF;
+}
+
+/* ================= ОСНОВНИЙ КОНТЕЙНЕР ================= */
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    flex: 1;
+}
+
+/* Великий пошук на головній */
+.hero-search-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 32px;
+}
+
+.hero-search-form {
+    position: relative;
+    width: 100%;
+    max-width: 1086px;
+    height: 68px;
+    border-radius: 34px;
+    transition: box-shadow var(--ease-anim);
+}
+
+.hero-search-form:hover,
+.hero-search-form:focus-within {
+    box-shadow: var(--hover-shadow);
+}
+
+.hero-search-form input {
+    width: 100%;
+    height: 100%;
+    border-radius: 34px;
+    border: 2px solid var(--border-search);
+    background-color: #FFFFFF;
+    padding: 0 76px 0 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.hero-search-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 61.92px;
+    height: 61.92px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= СЕКЦІЇ НА ГОЛОВНІЙ ================= */
+.home-section {
+    margin-bottom: 32px;
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-badge {
+    background-color: var(--block-badge);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    display: inline-block;
+    width: auto;
+    max-width: none;
+}
+
+/* Коричневий блок "ПОПУЛЯРНІ ТЕМАТИЧНІ ДОБІРКИ" по ширині картки добірки */
+.home-section:first-of-type .section-badge {
+    width: auto;
+    max-width: none;
+    padding: 7px 14px;
+    text-align: left;
+}
+
+.view-all-link {
+    font-size: 14px;
+    color: var(--text-dark);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Сітка тематичних добірок */
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    width: 100%;
+}
+
+.collection-card,
+.poster-card {
+    position: relative;
+    border-radius: var(--radius);
+    border: 2px solid var(--border-primary);
+    box-shadow: inset 0 0 0 2px var(--border-primary);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0));
+    transition: transform var(--ease-anim), box-shadow var(--ease-anim), border-color var(--ease-anim), filter var(--ease-anim);
+}
+
+.collection-card {
+    width: 100%;
+    max-width: 330px;
+    height: 165px;
+    background-color: #262b38;
+    cursor: pointer;
+}
+
+.collection-card-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+}
+
+.collection-card img,
+.poster-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* При наведенні: дефолтна рамка зникає, з'являється тінь Y=4 blur=4 чорний 30% та зум */
+.collection-card:hover,
+.poster-card:hover {
+    border-color: transparent;
+    box-shadow: none;
+    transform: scale(1.03);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+
+.collection-card:hover::after,
+.poster-card:hover::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: calc(var(--radius) + 4px);
+    background: var(--hover-gradient);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Зовнішня рамка з лінійним градієнтом при наведенні */
+.collection-card::before,
+.poster-card::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: calc(var(--radius) + 4px);
+    padding: 4px;
+    background: var(--hover-gradient);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+    z-index: 3;
+}
+
+.collection-card:hover::before,
+.poster-card:hover::before {
+    opacity: 1;
+}
+
+/* Напівпрозорий чорний прямокутник знизу картки добірки: Inter Bold 20px */
+.collection-title-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 36px;
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 10px;
+}
+
+/* Сітка постерів */
+.posters-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--gap);
+    width: 100%;
+}
+
+.poster-card {
+    width: 100%;
+    max-width: 153px;
+    height: 230px;
+    background-color: #2b2d38;
+    flex-shrink: 0;
+}
+
+.poster-card-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--radius) - 2px);
+    overflow: hidden;
+}
+
+.poster-duration {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.72);
+    color: #FFFFFF;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+/* ================= ІКОНКИ СЕРЦЯ ТА ЗАКЛАДКИ (30x30) ================= */
+.collection-card.has-open-menu,
+.poster-card.has-open-menu,
+.search-result-item:has(.bookmark-menu) {
+    z-index: 100;
+}
+
+.card-actions {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.collection-card .card-actions {
+    left: auto;
+    right: 8px;
+    gap: 8px;
+}
+
+.action-btn {
+    pointer-events: auto;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+    transition: transform var(--ease-anim);
+}
+
+.action-btn:hover {
+    transform: scale(1.12);
+}
+
+.action-btn svg path {
+    fill: transparent;
+    stroke: #FFFFFF;
+    stroke-width: 2;
+    transition: fill var(--ease-anim), stroke var(--ease-anim);
+}
+
+.action-btn.heart-btn.active svg path {
+    fill: var(--heart-active);
+    stroke: #000000;
+    stroke-width: 2;
+}
+
+.action-btn.bookmark-btn.active svg path {
+    fill: var(--bookmark-active);
+    stroke: #000000;
+    stroke-width: 2;
+}
+
+/* ================= СТОРІНКА РЕЗУЛЬТАТІВ ПОШУКУ ================= */
+.search-page-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 24px;
+    color: var(--text-dark);
+}
+
+.search-results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    padding: 16px;
+    background-color: rgba(255, 255, 255, 0.28);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius);
+}
+
+.result-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.result-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.result-titles h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.result-titles h2 span {
+    font-weight: 400;
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+.result-orig-title {
+    font-size: 14px;
+    font-style: italic;
+    color: #4A4453;
+}
+
+.result-meta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.audio-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.genre-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.genre-tag {
+    position: relative;
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform var(--ease-anim), border-color var(--ease-anim), filter var(--ease-anim);
+}
+
+.genre-tag::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: calc(var(--radius) + 4px);
+    padding: 4px;
+    background: var(--hover-gradient);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+    z-index: 2;
+}
+
+.genre-tag:hover {
+    border-color: transparent;
+    transform: scale(1.03);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+}
+
+.genre-tag:hover::before {
+    opacity: 1;
+}
+
+.result-description {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text-dark);
+    margin-top: 16px;
+    max-width: 980px;
+}
+
+/* ================= ФУТЕР ================= */
+.site-footer {
+    width: 100%;
+    height: 56px;
+    background-color: var(--header-footer-bg);
+    color: var(--text-white);
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.footer-inner {
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 64px;
+    padding-right: 140px;
+}
+
+.footer-inner a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-white);
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform var(--ease-anim), font-weight var(--ease-anim);
+}
+
+.footer-inner a[href="contact.html"] {
+    min-width: 185px;
+}
+
+.footer-inner a[href="about.html"] {
+    min-width: 95px;
+}
+
+.footer-inner a:hover {
+    font-weight: 900;
+    transform: scale(1.18);
+    background-image: linear-gradient(90deg, #E5D3FF 25%, #F7E0FF 50%, #DDD5FF 75%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= МЕНЮ СПИСКІВ ЗАКЛАДКИ ================= */
+.bookmark-menu {
+    position: absolute;
+    top: 0;
+    left: 34px;
+    width: 260px;
+    min-height: 150px;
+    background-color: var(--bg-main);
+    border: 2px solid #000000;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    z-index: 9999;
+    pointer-events: auto;
+    color: var(--text-dark);
+}
+
+.bookmark-menu-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.bookmark-menu-item {
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-dark);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.bookmark-menu-item:hover {
+    background-color: rgba(47, 62, 175, 0.14);
+}
+
+.bookmark-menu-create {
+    width: 100%;
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-top: 2px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.bookmark-menu-create:hover {
+    background-color: rgba(47, 62, 175, 0.14);
+}
+
+.bookmark-menu-plus {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    color: #000000;
+}
+
+.bookmark-new-list-form {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    border-top: 2px solid #000000;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.bookmark-new-list-input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    border: 1.5px solid #000000;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: var(--text-dark);
+}
+
+.bookmark-new-list-save {
+    padding: 5px 10px;
+    border: 1.5px solid #000000;
+    border-radius: 6px;
+    background-color: var(--header-footer-bg);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.bookmark-menu.align-left {
+    left: auto;
+    right: 34px;
+}
+
+/* ================= СПОВІЩЕННЯ ПРО ДОДАВАННЯ ДО СПИСКУ ================= */
+.ff-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: 440px;
+    padding: 14px 20px;
+    background-color: var(--header-footer-bg);
+    color: var(--text-white);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    z-index: 10000;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.ff-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= 3 СТОРІНКА: КАТАЛОГ ================= */
+.catalog-layout {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 59px 24px 48px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* Панель мультифільтрів */
+.filters-panel {
+    width: 330px;
+    flex-shrink: 0;
+    background-color: #E3DDF6;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    color: #000000;
+    min-height: 1170px;
+    height: auto;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.filters-panel-header {
+    padding: 12px 10px;
+    border-bottom: 1.5px solid #000000;
+    text-align: center; /* заголовок по центру */
+}
+
+.filters-panel-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+}
+
+.filter-group {
+    border-bottom: 1.5px solid #000000;
+    padding-bottom: 10px;
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+}
+
+.filter-group-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 00px;
+    row-gap: 5px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.filter-option-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #000000;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.filter-option-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 17px;
+    height: 17px;
+    box-sizing: border-box;
+    border: 1px solid #000000;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.filter-option-item input[type="checkbox"]:checked {
+    background-color: var(--header-footer-bg);
+}
+
+.filter-option-item input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Кнопка "Більше / Згорнути" у правій колонці в кінці списку */
+.filter-more-btn {
+    grid-column: 2;
+    justify-self: start;
+    align-self: center;
+    margin-top: 2px;
+    background: none;
+    border: none;
+    padding: 2px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.filter-more-btn:hover {
+    text-decoration: underline;
+}
+
+.more-chevron-svg {
+    width: 14.82px;
+    height: 9.15px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.filter-more-btn[data-expanded="true"] .more-chevron-svg {
+    transform: rotate(180deg);
+}
+
+
+
+/* Права частина: сортування + постери */
+.catalog-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-toolbar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 40;
+}
+
+.sort-dropdown {
+    width: calc((100% - 4 * 24px) / 5);
+    position: relative;
+}
+
+.sort-btn {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ABC2F7;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transform: scale(1);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0));
+    transition: transform var(--ease-anim), border-color var(--ease-anim), filter var(--ease-anim);
+}
+
+/* Зовнішня рамка 4px назовні від кнопки */
+.sort-btn::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: calc(8px + 4px);
+    padding: 5px;
+    background: var(--hover-gradient);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+    z-index: 3;
+}
+
+
+.sort-btn:hover {
+    border-color: #000000;
+    transform: scale(1.03);
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+
+.sort-btn:hover::before {
+    opacity: 1;
+}
+
+.sort-chevron-svg {
+    width: 15px;
+    height: 7px;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.sort-btn[aria-expanded="true"] .sort-chevron-svg {
+    transform: rotate(180deg);
+}
+
+.sort-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ABC2F7;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    z-index: 50;
+}
+
+.sort-menu.open {
+    display: block;
+}
+
+.sort-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 6px;
+    background-color: #ABC2F7;
+    border-bottom: 1px solid #000000;
+    border-radius: 0;
+    font-size: 15px;
+    line-height: 1.15;
+    color: #000000;
+}
+
+.sort-option-label {
+    white-space: normal;
+}
+
+.sort-option:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.sort-option:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.sort-arrows {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.sort-dir-btn {
+    background: none;
+    border: none;
+    padding: 1px 2px;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+    color: #000000;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.sort-dir-stack {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    font-size: 11px;
+}
+
+.sort-dir-arrow-svg {
+    width: 9px;
+    height: 16px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.sort-dir-arrow {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 0.9;
+}
+
+.sort-dir-btn:hover,
+.sort-dir-btn.active {
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+/* 5 колонок постерів з gap 24px і рівним правим відступом 24px від краю контейнера */
+.catalog-posters-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.catalog-posters-grid .poster-card {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 188 / 283;
+    height: auto;
+}
+
+.catalog-posters-grid .action-btn {
+    width: 30px;
+    height: 30px;
+}
+
+
+@media (max-width: 1180px) {
+    .filters-panel {
+        width: 280px;
+    }
+}
+
+@media (max-width: 900px) {
+    .catalog-layout {
+        flex-direction: column;
+        padding-top: 24px;
+    }
+
+    .filters-panel {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sort-dropdown {
+        width: 188px;
+    }
+
+    .catalog-posters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ================= CHOSEN BUTTON (АКТИВНИЙ СТАН КНОПОК) ================= */
+.chosen-button {
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    border-color: #000000 !important;
+}
+
+.chosen-button svg path,
+.chosen-button svg circle {
+    stroke: #FFFFFF !important;
+}
+
+/* Приховати вертикальний скролбар сторінки, залишивши прокрутку */
+html {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* старі Edge */
+}
+
+html::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Opera */
+}
+
+
+/* ================= ЗВ'ЯЗАТИСЯ З НАМИ ================= */
+.contact-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #DAE3F7;
+}
+
+.contact-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 188px 24px 64px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.contact-container {
+    width: 507px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-title {
+    margin: 0;
+    width: 100%;
+    min-height: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 44px;
+    color: #292331;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-subtitle {
+    margin: 15px 0 50px;
+    width: 100%;
+    min-height: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #292331;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-subject-input {
+    width: 507px;
+    max-width: 100%;
+    height: 52px;
+    padding: 0 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #292331;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-subject-input::placeholder {
+    color: rgba(41, 35, 49, 0.7);
+}
+
+.contact-subject-input:focus {
+    border-color: #1756AE;
+    box-shadow: 0 0 0 2px rgba(23, 86, 174, 0.2);
+}
+
+.contact-message-textarea {
+    margin-top: 15px;
+    width: 507px;
+    max-width: 100%;
+    height: 105px;
+    padding: 18px 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #292331;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-message-textarea::placeholder {
+    color: rgba(41, 35, 49, 0.7);
+}
+
+.contact-message-textarea:focus {
+    border-color: #1756AE;
+    box-shadow: 0 0 0 2px rgba(23, 86, 174, 0.2);
+}
+
+.contact-submit-btn {
+    margin-top: 30px;
+    width: 507px;
+    max-width: 100%;
+    height: 52px;
+    padding: 0 24px;
+    background: #1756AE;
+    border: none;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.contact-submit-btn:hover {
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.contact-status-msg {
+    margin: 14px 0 0;
+    min-height: 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.contact-status-msg.is-success {
+    color: #0E6917;
+}
+
+.contact-status-msg.is-error {
+    color: #D21A1A;
+}
+
+@media (max-width: 600px) {
+    .contact-main {
+        padding: 44px 16px 48px;
+    }
+
+    .contact-title {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    .contact-subject-input,
+    .contact-message-textarea {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* Багаторядковий пункт "ОСОБИСТИЙ КАБІНЕТ користувача КВІТОСЛАВА" у хедері */
+.main-nav a.nav-profile-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    text-transform: none;
+    line-height: 1.15;
+    min-width: 210px;
+}
+
+.nav-profile-bold {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-profile-regular {
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: lowercase;
+}

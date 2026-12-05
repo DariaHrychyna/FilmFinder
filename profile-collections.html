@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Мої добірки</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="profile-page" data-active-section="collections">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="profile.html" class="nav-profile-link">
+                    <span class="nav-profile-bold">ОСОБИСТИЙ КАБІНЕТ</span>
+                    <span class="nav-profile-regular">користувача</span>
+                    <span class="nav-profile-bold">КВІТОСЛАВА</span>
+                </a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="GET">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Пошук...">
+                <button type="submit" title="Шукати">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-layout">
+        <!-- Спільна ліва панель профілю 330x659 -->
+        <aside class="profile-sidebar" id="profileSidebar" aria-label="Меню профілю"></aside>
+
+        <!-- Правий контент: Мої добірки -->
+        <section class="profile-content collections-section">
+            <div class="collection-tabs-scroll" id="collectionTabsBar" role="tablist" aria-label="Добірки користувача"></div>
+
+            <div class="collection-movies-grid" id="collectionMoviesGrid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ'ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

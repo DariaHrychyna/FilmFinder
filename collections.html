@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Добірки та рекомендації</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/collections.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="login.html" id="profileNavLink">
+                    <span class="nav-link-guest">ОСОБИСТИЙ КАБІНЕТ</span>
+                    <span class="nav-user-status">
+                        <span class="nav-user-status-main">ОСОБИСТИЙ КАБІНЕТ</span>
+                        <span class="nav-user-status-sub">користувача</span>
+                        <span class="nav-user-status-name">КВІТОСЛАВА</span>
+                    </span>
+                </a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="get">
+                <input type="text" name="q" placeholder="Пошук...">
+                <button type="submit" aria-label="Пошук">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="collections-page">
+        <div class="auth-dev-switcher">
+            <button type="button" class="auth-dev-btn" id="toggleAuthModeBtn">
+                Режим: гість / авторизований (КВІТОСЛАВА)
+            </button>
+        </div>
+
+        <!-- 1. ПОПУЛЯРНІ ТЕМАТИЧНІ ДОБІРКИ -->
+        <section class="col-section">
+            <div class="col-section-top">
+                <div class="col-section-badge">ПОПУЛЯРНІ ТЕМАТИЧНІ ДОБІРКИ</div>
+                <a href="catalog.html" class="col-view-all">Переглянути всі</a>
+            </div>
+            <div class="collections-grid" id="popularCollectionsGrid"></div>
+        </section>
+
+        <!-- 2. ДОБІРКИ ЗА ФРАНШИЗАМИ -->
+        <section class="col-section">
+            <div class="col-section-top">
+                <div class="col-section-badge">ДОБІРКИ ЗА ФРАНШИЗАМИ</div>
+                <a href="catalog.html" class="col-view-all">Переглянути всі</a>
+            </div>
+            <div class="collections-grid" id="franchiseCollectionsGrid"></div>
+        </section>
+
+        <!-- 3. ДОБІРКИ ПІД НАСТРІЙ ТА АТМОСФЕРУ -->
+        <section class="col-section">
+            <div class="col-section-top">
+                <div class="col-section-badge">ДОБІРКИ ПІД НАСТРІЙ ТА АТМОСФЕРУ</div>
+                <a href="catalog.html" class="col-view-all">Переглянути всі</a>
+            </div>
+            <div class="collections-grid" id="moodCollectionsGrid"></div>
+        </section>
+
+        <!-- 4. МОЇ ВЛАСНІ ДОБІРКИ -->
+        <section class="col-section">
+            <div class="col-section-top">
+                <div class="col-section-badge">МОЇ ВЛАСНІ ДОБІРКИ</div>
+            </div>
+
+            <div class="custom-collections-wrap" id="customCollectionsWrap">
+                <div class="custom-collections-grid" id="customCollectionsGrid"></div>
+
+                <!-- Попап-прямокутник 222x195 для неавторизованих користувачів -->
+                <div class="auth-prompt-overlay" id="authPromptOverlay">
+                    <div class="auth-prompt-heading">Створи свої добірки</div>
+                    <p class="auth-prompt-desc">
+                        Увійдіть або зареєструйтеся, щоб зберігати улюблені стрічки та створювати власні добірки
+                    </p>
+                    <a href="register.html" class="auth-prompt-btn" id="authPromptBtn">
+                        Увійти /<br>Зареєструватися
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. РЕКОМЕНДАЦІЇ (постери 153x230) -->
+        <section class="col-section">
+            <div class="col-section-top">
+                <div class="col-section-badge">РЕКОМЕНДАЦІЇ</div>
+                <a href="catalog.html" class="col-view-all">Переглянути всі рекомендації</a>
+            </div>
+            <div class="col-recommendations-grid" id="colRecommendationsGrid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ’ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/collections.js"></script>
+</body>
+</html>

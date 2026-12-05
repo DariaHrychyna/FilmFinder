@@ -1,0 +1,1839 @@
+.profile-layout {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 44px 24px 56px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px; /* рівно 24px від панелі профілю до правого контенту */
+    flex: 1;
+    box-sizing: border-box;
+}
+
+.main-nav a.nav-profile-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    text-transform: none;
+    line-height: 1.15;
+    min-width: 210px;
+}
+
+.nav-profile-bold {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-profile-regular {
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: lowercase;
+}
+
+/* ================= СПІЛЬНА ПАНЕЛЬ ПРОФІЛЮ 330x659 ================= */
+.profile-sidebar {
+    width: 330px;
+    height: 659px;
+    flex-shrink: 0;
+    background-color: #EEE9FF;
+    border: 2px solid #32166C;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Аватар: 24px зверху, 60px по боках, 210x210, 95px до лінії перетину */
+.profile-avatar-wrap {
+    position: relative;
+    margin-top: 24px;
+    margin-left: 60px;
+    margin-right: 60px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-avatar-wrap img {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Ім'я користувача: капслок, 330x37, Inter Bold 28 */
+.profile-username-box {
+    width: 330px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+/* Дата реєстрації: 330x37, Inter Regular 20 */
+.profile-since-box {
+    width: 330px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000000;
+}
+
+/* Лінія перетину: 329x0, контур центр 2, 10px після дати (210 + 95 + 37 + 37 + 10 = 389px від верху панелі) */
+.profile-sidebar-divider {
+    width: 329px;
+    height: 0;
+    border: none;
+    border-top: 2px solid #000000;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+/* Навігація розділів: 10px після лінії, по 10px зліва/справа, між елементами по 10px */
+.profile-nav-list {
+    margin-top: 10px;
+    padding: 0 10px 10px 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.profile-nav-btn {
+    width: 309px;
+    height: 41px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px #000000;
+    background-color: #FFFFFF;
+    color: #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: border-radius 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.profile-nav-btn:hover:not(.active) {
+    border-radius: 100px;
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    color: #FFFFFF;
+    border-color: #000000;
+    box-shadow: none;
+}
+
+.profile-nav-btn.active {
+    border-radius: 100px;
+    background-color: #1756AE;
+    color: #FFFFFF;
+    border: none;
+    box-shadow: none;
+}
+
+/* ================= ПРАВИЙ КОНТЕНТ ПРОФІЛЮ ================= */
+.profile-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 9px;
+}
+
+.profile-section-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.activity-heading-box {
+    width: 198px;
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+}
+
+.profile-section-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #000000;
+}
+
+.activity-check-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Лінії починаються рівно від лівого краю .profile-content (впритул до панелі профілю) */
+.profile-divider-full {
+    width: calc(100% + 24px);
+    margin-left: -24px;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    height: 0;
+    border: none;
+    border-top: 2px solid #000000;
+}
+
+.profile-divider-subtle {
+    width: 100%;
+    height: 0;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.4);
+    margin: 0;
+}
+
+.stats-bottom-divider {
+    margin-top: 18px;
+}
+
+.stats-grid {
+    display: flex;
+    align-items: center;
+    gap: 90px;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.stat-label-box {
+    width: 239px;
+    height: 83px;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #000000;
+}
+
+.stat-value-box {
+    width: 87px;
+    height: 83px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: #000000;
+}
+
+/* Останні переглянуті фільми: 23px після лінії */
+.last-watched-block {
+    margin-top: 23px;
+}
+
+.last-watched-heading-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+/* "Останні переглянуті фільми" строго в один рядок */
+.last-watched-title-box {
+    width: auto;
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+}
+
+.last-watched-title-box .profile-section-title {
+    white-space: nowrap;
+}
+
+.last-watch-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* 6 постерів 153x230 рівно за 24px від панелі (без зайвого padding-left) */
+.last-watched-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 153px));
+    gap: clamp(10px, 1.4vw, 24px);
+    width: 100%;
+    justify-content: space-between;
+}
+
+.last-watched-grid .poster-card {
+    width: 153px;
+    height: 230px;
+}
+
+@media (max-width: 1360px) {
+    .last-watched-grid {
+        grid-template-columns: repeat(3, 153px);
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .profile-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding-top: 24px;
+    }
+
+    .profile-content {
+        width: 100%;
+        padding-top: 0;
+    }
+
+    .stats-grid {
+        gap: 24px;
+    }
+
+    .last-watched-grid {
+        grid-template-columns: repeat(2, 153px);
+        justify-content: center;
+    }
+}
+
+/* ================= МОЇ ДОБІРКИ: ВКЛАДКИ ТА ГОРИЗОНТАЛЬНА ПРОКРУТКА ================= */
+.collections-section {
+    padding-top: 0;
+    width: 100%;
+    max-width: 1005px;
+}
+
+.collection-tabs-scroll {
+    width: 1005px;
+    max-width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: clip;
+    border-radius: 8px;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    background-color: transparent;
+}
+
+.collection-tabs-scroll::-webkit-scrollbar {
+    display: none; /* Chrome, Edge, Safari */
+}
+
+.collection-tab-btn {
+    height: 54px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: #FFFFFF;
+    color: #292331;
+    border: 1px solid #1756AE;
+    border-left-width: 0;
+    border-radius: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collection-tab-btn:first-child {
+    border-left-width: 1px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.collection-tab-btn:last-child {
+    border: 1px solid #1756AE;
+    border-left-width: 0;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.collection-tab-btn.is-active {
+    background-color: #1756AE;
+    color: #FFFFFF;
+    border-color: #1756AE;
+}
+
+.collection-tab-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.collection-tab-edit svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Сітка постерів добірки: 34px від вкладок (244 - 156 - 54 = 34px), 153x230, крок 24px */
+.collection-movies-grid {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.collection-movies-grid .poster-card {
+    position: relative;
+    width: 153px;
+    height: 230px;
+    border: 2px solid #32166C;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Тривалість зверху між серцем і закладкою саме в картках добірок */
+.collection-movies-grid .poster-duration {
+    top: 14px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Підпис "Додано 24.10.2026" знизу в один рядок */
+.collection-added-date {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.72);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #FFFFFF;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .collections-section {
+        max-width: 100%;
+    }
+
+    .collection-tab-btn {
+        font-size: 18px;
+        padding: 0 14px;
+    }
+
+    .collection-movies-grid {
+        justify-content: center;
+    }
+}
+
+/* ================= ОЦІНКИ ТА ВПОДОБАННЯ ================= */
+.ratings-section {
+    padding-top: 0;
+    width: 100%;
+    max-width: 1005px;
+}
+
+.ratings-tabs-bar {
+    display: inline-flex;
+    align-items: stretch;
+    height: 54px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ratings-tab-btn {
+    height: 54px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #FFFFFF;
+    color: #292331;
+    border: 1px solid #1756AE;
+    border-radius: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ratings-tab-btn:first-child {
+    width: 224px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.ratings-tab-btn:last-child {
+    width: 257px;
+    border-left-width: 0;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.ratings-tab-btn.is-active {
+    background-color: #1756AE;
+    color: #FFFFFF;
+    border-color: #1756AE;
+}
+
+.ratings-tab-icon {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ratings-tab-icon svg {
+    width: 33px;
+    height: 33px;
+}
+
+/* Сітка постерів: 34px від вкладок, 153x230, крок 24px */
+.ratings-movies-grid {
+    margin-top: 34px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.ratings-movies-grid .poster-card {
+    position: relative;
+    width: 153px;
+    height: 230px;
+    border: 2px solid #32166C;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Тривалість зверху між серцем і закладкою */
+.ratings-movies-grid .poster-duration {
+    top: 14px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Оцінка 3/5 над нижнім підписом */
+.rating-score-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 32px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.72);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #FFFFFF;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.rating-score-badge.is-hidden {
+    visibility: hidden;
+}
+
+/* Нижній підпис дати в один рядок */
+.rating-date-label {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.72);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #FFFFFF;
+    text-align: center;
+    white-space: nowrap;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Червоне сердечко по дефолту на всіх постерах у вкладці "Вподобані фільми" */
+.ratings-movies-grid.is-favorites-view .poster-card > button:first-of-type svg,
+.ratings-movies-grid.is-favorites-view .poster-card > button:first-of-type svg path,
+.ratings-movies-grid.is-favorites-view .action-btn:first-child svg,
+.ratings-movies-grid.is-favorites-view .action-btn:first-child svg path,
+.ratings-movies-grid.is-favorites-view [class*="like"] svg,
+.ratings-movies-grid.is-favorites-view [class*="like"] svg path,
+.ratings-movies-grid.is-favorites-view [class*="heart"] svg,
+.ratings-movies-grid.is-favorites-view [class*="heart"] svg path {
+    fill: #DA0000 !important;
+    stroke: #000000 !important;
+    color: #DA0000 !important;
+}
+
+@media (max-width: 900px) {
+    .ratings-tab-btn {
+        font-size: 18px;
+        padding: 0 14px;
+    }
+
+    .ratings-tab-btn:first-child,
+    .ratings-tab-btn:last-child {
+        width: auto;
+    }
+
+    .ratings-movies-grid {
+        justify-content: center;
+    }
+}
+
+/* ================= МОЇ КОМЕНТАРІ ================= */
+.comments-section {
+    padding-top: 9px;
+    width: 100%;
+    max-width: 1038px;
+}
+
+.comments-header-row {
+    display: flex;
+    align-items: baseline;
+    gap: 108px;
+    margin-bottom: 24px;
+    padding-left: 23px;
+}
+
+.comments-page-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #292331;
+}
+
+.comments-total-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 39px;
+    color: #292331;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.comment-card {
+    width: 1038px;
+    max-width: 100%;
+    min-height: 133px;
+    padding: 14px 16px 12px 15px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.comment-card-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.comment-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.comment-movie-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    color: #292331;
+}
+
+.comment-time-divider {
+    width: 1px;
+    height: 26px;
+    background-color: #000000;
+    flex-shrink: 0;
+}
+
+.comment-time-ago {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: rgba(41, 35, 49, 0.5);
+    white-space: nowrap;
+}
+
+.comment-body-text {
+    margin: 0;
+    max-width: 640px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #292331;
+}
+
+.comment-edit-textarea {
+    width: 100%;
+    max-width: 640px;
+    min-height: 58px;
+    padding: 6px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 18px;
+    color: #292331;
+    background: #FFFFFF;
+    border: 1px solid #1756AE;
+    border-radius: 6px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.comment-card-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.comment-goto-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17px;
+    color: rgba(41, 35, 49, 0.7);
+    cursor: pointer;
+}
+
+.comment-goto-btn:hover {
+    color: #292331;
+}
+
+.comment-goto-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #000000;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.comment-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.comment-stat-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19px;
+    color: #292331;
+}
+
+.comment-replies-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 19px;
+    color: #292331;
+    white-space: nowrap;
+}
+
+.comment-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.comment-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 17px;
+    color: rgba(41, 35, 49, 0.7);
+    cursor: pointer;
+}
+
+.comment-action-btn:hover {
+    color: #292331;
+}
+
+.comments-empty-state {
+    padding: 28px 24px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #292331;
+}
+
+@media (max-width: 900px) {
+    .comment-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .comment-card-side {
+        align-items: flex-start;
+    }
+
+    .comments-header-row {
+        gap: 32px;
+        padding-left: 0;
+    }
+}
+
+/* ================= НАЛАШТУВАННЯ РЕКОМЕНДАЦІЙ ================= */
+.recommendations-section {
+    padding-top: 0;
+    width: 100%;
+    max-width: 1038px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.rec-card {
+    width: 1038px;
+    max-width: 100%;
+    background-color: rgba(255, 255, 255, 0.97);
+    border: 1px solid #000000;
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.rec-card-header {
+    height: 51px;
+    padding: 0 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.rec-card-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #292331;
+}
+
+.rec-header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rec-header-icon img {
+    width: 34px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Фільтр безпечного контенту */
+.rec-safe-card {
+    min-height: 117px;
+}
+
+.rec-safe-body {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+}
+
+.rec-safe-desc {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+}
+
+/* Улюблені жанри */
+.rec-genres-card {
+    min-height: 365px;
+    padding-bottom: 18px;
+}
+
+.rec-genres-block {
+    padding: 12px 24px 6px;
+}
+
+.rec-genres-subtitle {
+    margin: 0 0 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #292331;
+}
+
+.rec-genres-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.rec-genre-chip {
+    min-width: 120px;
+    height: 40px;
+    padding: 0 12px;
+    background-color: #FFFFFF;
+    border: 2px solid #32166C;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rec-genre-chip:hover {
+    transform: translateY(-1px);
+    background-color: #F6F3FF;
+}
+
+.rec-genre-chip.is-selected {
+    border: 3px solid #26A532;
+}
+
+.rec-genre-sign {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    color: #000000;
+}
+
+.rec-genres-divider {
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.5);
+    margin: 14px 0 4px;
+}
+
+/* Опитування */
+.rec-survey-card {
+    position: relative;
+    min-height: 840px;
+    padding-bottom: 48px;
+}
+
+.rec-survey-intro {
+    margin: 0;
+    padding: 16px 31px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+}
+
+.rec-survey-content {
+    position: relative;
+    padding: 12px 15px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.rec-survey-legend {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 22px;
+}
+
+.rec-legend-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+/* Зірки вирівняні по правому краю ближче до підписів, контур 1px */
+.rec-legend-stars {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.rec-legend-star-step {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.rec-legend-star-step svg {
+    width: 31px;
+    height: 31px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.rec-legend-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rec-legend-label-item {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+}
+
+.rec-dont-know-btn {
+    width: 220px;
+    height: 32px;
+    background-color: #DADADA;
+    border: 1.5px solid #32166C;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rec-dont-know-btn:hover {
+    background-color: #C9C9C9;
+}
+
+/* Постер + зірки + кнопка "Не знаю цей фільм" строго по центру блоку і на 376px від верху */
+.rec-survey-movie-panel {
+    position: absolute;
+    top: 340px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 5;
+}
+
+.rec-survey-movie-panel .poster-card {
+    position: relative;
+    width: 176px;
+    max-width: 176px;
+    height: 263px;
+    border: 2px solid #32166C;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.rec-survey-movie-panel .rec-rate-stars-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 220px;
+    height: 32px;
+    margin-top: 20px;
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 6;
+}
+
+.rec-survey-movie-panel .rec-rate-star-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 1;
+    visibility: visible;
+}
+
+.rec-survey-movie-panel .rec-rate-star-btn svg {
+    display: block;
+    width: 33px;
+    height: 33px;
+}
+
+.rec-survey-movie-panel .rec-dont-know-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 32px;
+    margin-top: 20px;
+    background-color: #DADADA;
+    border: 1.5px solid #32166C;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 22px;
+    color: #292331;
+    opacity: 1;
+    visibility: visible;
+    position: relative;
+    z-index: 6;
+}
+
+.rec-survey-movie-panel .poster-duration {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 8px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.72);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Зірки на 20px нижче постера */
+.rec-rate-stars-row {
+    margin-top: 20px;
+    width: 220px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rec-rate-star-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+}
+
+.rec-rate-star-btn:hover {
+    transform: scale(1.1);
+}
+
+.rec-rate-star-btn svg polygon,
+.rec-rate-star-btn svg path {
+    fill: #FFFFFF !important;
+    stroke: #000000 !important;
+    stroke-width: 1.5 !important;
+    transition: fill 0.15s ease;
+}
+
+.rec-rate-star-btn.is-active svg polygon,
+.rec-rate-star-btn.is-active svg path,
+.rec-rate-star-btn.is-preview svg polygon,
+.rec-rate-star-btn.is-preview svg path {
+    fill: #FFD700 !important;
+}
+
+/* Кнопка "Не знаю цей фільм" на 20px нижче зірок */
+.rec-survey-movie-panel .rec-dont-know-btn {
+    margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+    .rec-survey-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rec-survey-movie-panel {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .rec-legend-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* ================= НАЛАШТУВАННЯ АКАУНТУ ================= */
+.account-settings-section {
+    padding-top: 0;
+    width: 100%;
+    max-width: 1038px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.acc-card {
+    width: 1038px;
+    max-width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.acc-card-header {
+    height: 51px;
+    padding: 0 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.acc-card-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #292331;
+}
+
+.acc-header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.acc-icon-data img {
+    width: 26px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+}
+
+.acc-icon-secure {
+    width: 26px;
+    height: 32px;
+}
+
+.acc-icon-email img {
+    width: 28px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+}
+
+.acc-icon-bin {
+    width: 27px;
+    height: 32px;
+}
+
+/* Пігулкові поля вводу: контур Outside 3px кольору chosen button при наведенні/фокусі */
+.acc-pill-input {
+    position: relative;
+    height: 40px;
+    padding: 0 18px;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #292331;
+    box-sizing: border-box;
+    outline: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.acc-pill-input:hover,
+.acc-pill-input:focus-within {
+    border-color: transparent;
+    box-shadow:
+        0 0 0 3px #AB72FA,
+        0 0 0 4px #000000;
+}
+
+.acc-pill-input::placeholder {
+    color: #292331;
+    text-align: center;
+}
+
+.acc-pill-input:focus {
+    border-color: #1756AE;
+}
+
+.acc-pill-input,
+.acc-birthdate-box {
+    position: relative;
+    z-index: 1;
+}
+
+.acc-pill-input::before,
+.acc-birthdate-box::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 100px;
+    padding: 3px;
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: -1;
+}
+
+.acc-pill-input:hover::before,
+.acc-pill-input:focus::before,
+.acc-birthdate-box:hover::before,
+.acc-birthdate-box:focus-within::before {
+    opacity: 1;
+}
+
+/* 1. Особисті дані */
+.acc-personal-card {
+    min-height: 119px;
+}
+
+.acc-personal-body {
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+}
+
+.acc-username-input {
+    width: 294px;
+    text-align: center;
+}
+
+.acc-birthdate-box {
+    width: 196px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.acc-birthdate-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    color: #292331;
+    outline: none;
+}
+
+.acc-birthdate-box input::placeholder {
+    color: #292331;
+}
+
+/* Випадаючий список "Стать" */
+.acc-gender-dropdown {
+    position: relative;
+    width: 108px;
+}
+
+.acc-gender-btn {
+    position: relative;
+    width: 108px;
+    height: 40px;
+    padding: 0 12px;
+    background-color: #ABC2F7;
+    border: 1px solid #000000;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #292331;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.2s ease;
+}
+
+.acc-gender-btn::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 100px;
+    padding: 3px;
+    background: var(--hover-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.acc-gender-btn:hover::before,
+.acc-gender-dropdown.open .acc-gender-btn::before {
+    opacity: 1;
+}
+
+.acc-gender-chevron {
+    transition: transform 0.2s ease;
+}
+
+.acc-gender-dropdown.open .acc-gender-chevron {
+    transform: rotate(180deg);
+}
+
+.acc-gender-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 108px;
+    background-color: #ABC2F7;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 30;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.acc-gender-dropdown.open .acc-gender-menu {
+    display: block;
+}
+
+.acc-gender-option {
+    width: 100%;
+    padding: 7px 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #292331;
+    text-align: center;
+    cursor: pointer;
+}
+
+.acc-gender-option:last-child {
+    border-bottom: none;
+}
+
+.acc-gender-option:hover {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+/* 2. Безпека */
+.acc-security-card {
+    min-height: 173px;
+}
+
+.acc-security-body {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+}
+
+.acc-security-left {
+    padding: 12px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.acc-sec-input {
+    width: 294px;
+    text-align: center;
+}
+
+.acc-password-change-box {
+    flex: 1;
+    min-height: 122px;
+    background-color: #FFF6F6;
+    border-top: 1px solid #000000;
+    border-left: 1px solid #000000;
+    border-radius: 8px 0 8px 0;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.acc-password-hint {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    color: #292331;
+    text-align: center;
+}
+
+.acc-password-fields-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.acc-pass-change-input {
+    width: 274px;
+    text-align: center;
+}
+
+/* 3. Email-сповіщення */
+.acc-notifications-card {
+    min-height: 172px;
+}
+
+.acc-notifications-body {
+    padding: 14px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.acc-notif-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.acc-mini-switch {
+    position: relative;
+    width: 50px;
+    height: 25px;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
+.acc-mini-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.acc-mini-slider {
+    position: absolute;
+    inset: 0;
+    background-color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 100px;
+    transition: background-color 0.2s ease;
+}
+
+.acc-mini-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 1.5px;
+    left: 2.5px;
+    background-color: #3B3837;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.acc-mini-switch input:checked + .acc-mini-slider::before {
+    background-color: #0E6917;
+    transform: translateX(23px);
+}
+
+.acc-notif-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #292331;
+}
+
+/* 4. Видалення акаунту */
+.acc-delete-card {
+    min-height: 183px;
+    background-color: #F9D1D1;
+    overflow: hidden;
+}
+
+.acc-delete-body {
+    padding: 14px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.acc-delete-steps {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 19px;
+    color: #292331;
+}
+
+.acc-delete-btn {
+    width: 188px;
+    height: 41px;
+    background-color: #FFFFFF;
+    border: 2px solid #D21A1A;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 19px;
+    color: #292331;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.acc-delete-btn:hover {
+    background-color: #3B0C0C;
+    border-color: #D21A1A;
+    color: #FFFFFF;
+}
+
+.acc-delete-confirm-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.acc-delete-confirm-box[hidden] {
+    display: none;
+}
+
+.acc-delete-confirm-input {
+    height: 36px;
+    padding: 0 14px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #32166C;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #292331;
+}
+
+.acc-delete-confirm-btn {
+    height: 36px;
+    padding: 0 16px;
+    background-color: #D21A1A;
+    color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Кнопка "Вихід" */
+.acc-logout-row {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+.acc-logout-btn {
+    width: 157px;
+    height: 40px;
+    padding: 0 18px;
+    background-color: #FFFFFF;
+    border: 2px solid #000000;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 27px;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.acc-logout-btn:hover {
+    background-color: #F2F5FF;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 1100px) {
+    .acc-security-body {
+        flex-direction: column;
+    }
+
+    .acc-password-change-box {
+        border-left: none;
+        border-radius: 0 0 8px 8px;
+    }
+}

@@ -1,0 +1,272 @@
+/* ================= СТОРІНКА ДОБІРОК ТА РЕКОМЕНДАЦІЙ ================= */
+.collections-page {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+/* У хедері підпис авторизованого користувача */
+.nav-user-status {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.15;
+    color: var(--text-white);
+}
+
+body.is-authenticated .nav-user-status {
+    display: flex;
+}
+
+.nav-user-status-main {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav-user-status-sub {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.nav-user-status-name {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* Секції добірок: відступ між блоками 18px */
+.col-section {
+    margin-bottom: 18px;
+}
+
+.col-section:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Заголовок секції (330x41, капс, Inter Bold 18) + "Переглянути всі" (Inter Regular 15, на 14px над картками) */
+.col-section-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.col-section-badge {
+    width: auto;
+    min-height: 41px;
+    padding: 6px 12px;
+    background-color: var(--block-badge);
+    color: var(--text-white);
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.col-view-all {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #000000;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.col-view-all:hover {
+    opacity: 0.75;
+}
+
+
+
+
+
+/* Відступ 17px від бейджа до карток добірок */
+.col-section-badge + .collections-grid,
+.col-section-top + .custom-collections-wrap {
+    margin-top: 3px; /* 14px в .col-section-top + 3px = 17px до карток */
+}
+
+/* Картки добірок 330x165 у цій секції */
+.col-section .collection-card {
+    width: 330px;
+    max-width: 100%;
+    height: 165px;
+}
+
+/* Блок "МОЇ ВЛАСНІ ДОБІРКИ" */
+.custom-collections-wrap {
+    position: relative;
+}
+
+.custom-collections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    width: 100%;
+}
+
+/* У неавторизованому стані 4 картки білі з блюром 4px та без назв */
+body:not(.is-authenticated) .custom-collections-grid .custom-collection-card {
+    background-color: #FFFFFF;
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+}
+
+body:not(.is-authenticated) .custom-collection-card .custom-collection-title {
+    display: none;
+}
+
+.custom-collection-card {
+    width: 330px;
+    max-width: 100%;
+    height: 165px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border-primary);
+    background-color: #DCD4F2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    box-sizing: border-box;
+    position: relative;
+    cursor: pointer;
+}
+
+.custom-collection-card.alt-tint {
+    background-color: #C8E6DF;
+}
+
+.custom-collection-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+}
+
+/* Прямокутник "Створи свої добірки" 222x195 по центру області */
+.auth-prompt-overlay {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 222px;
+    height: 195px;
+    padding: 14px 12px;
+    background-color: #FFFFFF;
+    border: 2px solid #000000;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    z-index: 30;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+body:not(.is-authenticated) .auth-prompt-overlay {
+    display: flex;
+}
+
+.auth-prompt-heading {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+}
+
+.auth-prompt-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.22;
+    color: #000000;
+}
+
+/* Кнопка за замовчуванням кольору #1756AE, при наведенні — як .chosen-button */
+.auth-prompt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 14px;
+    background-color: #1756AE;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
+}
+
+.auth-prompt-btn:hover {
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-color: #000000;
+}
+
+/* Секція "РЕКОМЕНДАЦІЇ": постери 153x230 */
+.col-recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--gap);
+    width: 100%;
+    margin-top: 3px;
+}
+
+.col-recommendations-grid .poster-card {
+    width: 153px;
+    max-width: 100%;
+    height: 230px;
+}
+
+/* Невеликий перемикач стану для зручної перевірки обох режимів під час розробки */
+.auth-dev-switcher {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.auth-dev-btn {
+    padding: 4px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #000000;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+    .col-recommendations-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .collections-grid,
+    .custom-collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+

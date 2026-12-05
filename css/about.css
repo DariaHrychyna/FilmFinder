@@ -1,0 +1,112 @@
+.about-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-main);
+}
+
+.about-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 44px 115px 56px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 1212px;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+}
+
+.about-title {
+    margin: 0 auto 38px;
+    max-width: 502px;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 44px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.about-greeting {
+    margin: 0 auto 30px;
+    max-width: 508px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.about-paragraph {
+    margin: 0 0 28px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--text-dark);
+}
+
+.about-subheading {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--text-dark);
+}
+
+.about-reasons-list {
+    list-style: disc;
+    padding-left: 28px;
+    margin: 0 0 28px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 24px;
+    color: var(--text-dark);
+}
+
+.about-reasons-list li + li {
+    margin-top: 2px;
+}
+
+.about-closing {
+    margin: 12px auto 0;
+    max-width: 1086px;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 29px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .about-main {
+        padding: 32px 24px 44px;
+    }
+
+    .about-title {
+        font-size: 30px;
+        line-height: 36px;
+        margin-bottom: 24px;
+    }
+
+    .about-greeting,
+    .about-closing {
+        font-size: 20px;
+        line-height: 26px;
+    }
+
+    .about-paragraph,
+    .about-subheading,
+    .about-reasons-list {
+        font-size: 17px;
+        line-height: 22px;
+    }
+}

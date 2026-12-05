@@ -1,0 +1,974 @@
+/* ================= 4 СТОРІНКА: СТОРІНКА ФІЛЬМУ ================= */
+.movie-page-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 24px 48px 24px;
+    flex: 1;
+    box-sizing: border-box;
+    color: #000000;
+}
+
+/* Верхня шапка: назва + аудіодоріжка */
+.movie-top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 14px;
+}
+
+.movie-title-block h1 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #000000;
+    margin-bottom: 4px;
+}
+
+.movie-orig-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    color: #292331;
+    margin-bottom: 6px;
+}
+
+.movie-year-duration {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000000;
+}
+
+.movie-audio-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000000;
+    padding-top: 28px;
+    padding-right: 156px;
+}
+
+/* Основна сітка: ліва колонка (1234px) + права сайдбар-колонка (120px) */
+.movie-main-grid {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.movie-left-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Постер (330x495) + Трейлер (880x495) */
+.movie-media-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.movie-poster-box {
+    width: 330px;
+    height: 495px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 2px solid var(--border-primary);
+    overflow: hidden;
+    background-color: #1e212b;
+}
+
+.movie-poster-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-trailer-box {
+    position: relative;
+    width: 880px;
+    max-width: 100%;
+    height: 495px;
+    border-radius: 8px;
+    border: 2px solid #000000;
+    overflow: hidden;
+    background-color: #111111;
+}
+
+.movie-trailer-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Кнопка Play / Pause по центру трейлера */
+.trailer-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    z-index: 15;
+    transition: transform 0.2s ease;
+}
+
+.trailer-play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.trailer-play-btn img {
+    width: 68px;
+    height: 68px;
+    display: block;
+}
+
+/* Спадний список "Інші трейлери та тизери": закритий 224x27, відкритий 224x96 */
+.trailers-dropdown {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 224px;
+    z-index: 25;
+}
+
+.trailers-dropdown-btn {
+    width: 224px;
+    height: 27px;
+    padding: 0 10px;
+    background-color: #ABC2F7;
+    border: 1px solid #000000;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.trailers-chevron {
+    width: 12px;
+    height: 7.41px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.trailers-dropdown.open .trailers-chevron {
+    transform: rotate(180deg);
+}
+
+.trailers-dropdown.open .trailers-dropdown-btn {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.trailers-dropdown-menu {
+    display: none;
+    width: 224px;
+    height: 69px; /* 27 + 69 = 96px разом з кнопкою */
+    background-color: #ABC2F7;
+    border: 1px solid #000000;
+    border-top: none;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.trailers-dropdown.open .trailers-dropdown-menu {
+    display: flex;
+}
+
+.trailer-option {
+    width: 100%;
+    flex: 1;
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.trailer-option:last-child {
+    border-bottom: none;
+}
+
+.trailer-option:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.trailer-check-icon {
+    width: 12px;
+    height: 7.41px;
+    flex-shrink: 0;
+    opacity: 0;
+}
+
+.trailer-option.active .trailer-check-icon {
+    opacity: 1;
+}
+
+/* Кнопки дій: Додати до списку (241x34, відкритий 241x206) + Позначити як переглянуте */
+.movie-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 16px;
+}
+
+.movie-list-dropdown {
+    position: relative;
+    width: 241px;
+    z-index: 40;
+}
+
+.movie-list-btn {
+    width: 241px;
+    height: 34px;
+    padding: 0 14px;
+    background-color: #ABC2F7;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-sizing: border-box;
+    position: relative;
+    transition: transform var(--ease-anim), border-color var(--ease-anim), filter var(--ease-anim);
+}
+
+.movie-list-btn::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 12px;
+    padding: 3px;
+    background: var(--hover-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+}
+
+.movie-list-btn:hover {
+    border-color: transparent;
+}
+
+.movie-list-btn:hover::before {
+    opacity: 1;
+}
+
+.movie-list-dropdown.open .movie-list-btn {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.movie-list-menu {
+    display: none;
+    position: absolute;
+    top: 34px;
+    left: 0;
+    width: 241px;
+    height: 172px; /* 34 + 172 = 206px */
+    background-color: #ABC2F7;
+    border: 1.5px solid #000000;
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.movie-list-dropdown.open .movie-list-menu {
+    display: flex;
+}
+
+.movie-list-items {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.movie-list-option {
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #000000;
+    text-align: left;
+    cursor: pointer;
+}
+
+.movie-list-option:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.movie-list-create-btn {
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid #000000;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.movie-list-create-btn:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.movie-list-new-form {
+    display: none;
+    padding: 6px 8px;
+    gap: 6px;
+    border-top: 1px solid #000000;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.movie-list-new-form.open {
+    display: flex;
+}
+
+.movie-list-new-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.movie-list-new-form button {
+    padding: 4px 8px;
+    background-color: var(--header-footer-bg);
+    color: #FFFFFF;
+    border: 1px solid #000000;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Кнопка "Позначити як переглянуте" */
+.watched-btn {
+    min-width: 241px;
+    height: 34px;
+    padding: 0 16px;
+    background-color: #FDEBD0;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.watched-btn:hover {
+    filter: brightness(0.97);
+}
+
+/* Опис фільму: Roboto 20 */
+.movie-synopsis {
+    font-family: 'Roboto', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.38;
+    color: #000000;
+    margin-bottom: 18px;
+}
+
+/* Нижній ряд під описом: блок Режисер/Сценарист/Актори (1063x135) + Де подивитися (241x137) */
+.movie-credits-watch-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.movie-credits-box {
+    width: 1063px;
+    max-width: 100%;
+    height: 135px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.credit-row {
+    height: 45px;
+    padding: 0 16px;
+    border-bottom: 1.5px solid #000000;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.credit-row:last-child {
+    border-bottom: none;
+}
+
+.credit-label {
+    width: 135px;
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.credit-value {
+    font-family: 'Roboto', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Блок "Де подивитися": 241x137 */
+.where-to-watch-box {
+    width: 241px;
+    height: 137px;
+    flex-shrink: 0;
+    background-color: #FFFFFF;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.where-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    color: #000000;
+}
+
+.watch-platform-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.watch-platform-item img {
+    width: 68px;
+    height: 30px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.watch-platform-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.watch-platform-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000;
+}
+
+.watch-platform-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #292331;
+}
+
+/* Права бічна панель: прапор + рейтинги (120x60) + жанри (110x40) */
+.movie-right-sidebar {
+    width: 120px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.country-flag-box {
+    width: 120px;
+    height: 64px;
+    border: 1.5px solid #000000;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #B22234;
+    padding: 0;
+}
+
+.country-flag-box svg {
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    margin: -1px;
+    display: block;
+}
+
+.rating-card {
+    width: 120px;
+    height: 60px;
+    background-color: #FEF7E0;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.rating-card.my-rating-card {
+    cursor: pointer;
+    transition: transform var(--ease-anim), border-color var(--ease-anim);
+}
+
+.rating-card.my-rating-card::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 12px;
+    padding: 3px;
+    background: var(--hover-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+}
+
+.rating-card.my-rating-card:hover {
+    border-color: transparent;
+}
+
+.rating-card.my-rating-card:hover::before {
+    opacity: 1;
+}
+
+.rating-card-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #292331;
+    line-height: 1.15;
+}
+
+.rating-card-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #292331;
+}
+
+.rating-star-svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+/* Попап голосування зірочками */
+.rating-popup {
+    display: none;
+    position: absolute;
+    top: 205px;
+    right: 0;
+    width: 295px;
+    padding: 18px 16px;
+    background-color: #FEF7E0;
+    border: 2px solid #000000;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    z-index: 80;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-sizing: border-box;
+}
+
+.rating-popup.open {
+    display: flex;
+}
+
+.rating-popup-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #292331;
+}
+
+.rating-stars-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.vote-star-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.vote-star-btn:hover {
+    transform: scale(1.12);
+}
+
+.vote-star-btn svg path {
+    fill: #FFFFFF;
+    stroke: #000000;
+    stroke-width: 2;
+    transition: fill 0.15s ease;
+}
+
+.vote-star-btn.filled svg path {
+    fill: #FFD700;
+}
+
+.vote-submit-btn {
+    min-width: 196px;
+    height: 40px;
+    padding: 0 24px;
+    background: #1756AE;
+    background-color: #1756AE;
+    color: #FFFFFF;
+    border: 1.5px solid #000000;
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.vote-submit-btn:hover {
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-color: #000000;
+}
+
+/* Жанри та франшизи: 110x40 */
+.sidebar-genre-chip {
+    width: 110px;
+    height: 40px;
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--border-primary);
+    border-radius: 8px;
+    padding: 2px 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: #292331;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    transition: transform var(--ease-anim), border-color var(--ease-anim);
+}
+
+.sidebar-genre-chip::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 11px;
+    padding: 3px;
+    background: var(--hover-gradient);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--ease-anim);
+}
+
+.sidebar-genre-chip:hover {
+    border-color: transparent;
+    transform: scale(1.03);
+}
+
+.sidebar-genre-chip:hover::before {
+    opacity: 1;
+}
+
+/* Секція "СХОЖІ ФІЛЬМИ ТА ФРАНШИЗИ": бейдж 400x41, Inter Bold 18 */
+.similar-section {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.similar-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.similar-badge {
+    width: 400px;
+    max-width: 100%;
+    height: 41px;
+    background-color: var(--block-badge);
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.similar-scroll-arrows {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-right: 68px;
+}
+
+.scroll-arrow-btn {
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+}
+
+.scroll-arrow-btn:hover {
+    transform: scale(1.15);
+}
+
+/* Приховуємо лінію прокрутки в каруселі схожих фільмів, залишаючи прокрутку */
+.similar-posters-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    overflow-x: auto;
+    padding: 6px 4px 12px 4px;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* старі Edge */
+}
+
+.similar-posters-track::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+.similar-posters-track::-webkit-scrollbar-thumb {
+    background-color: rgba(47, 62, 175, 0.45);
+    border-radius: 4px;
+}
+
+.similar-posters-track .poster-card {
+    width: 188px;
+    max-width: 188px;
+    height: 282px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1280px) {
+    .movie-media-row {
+        flex-wrap: wrap;
+    }
+    .movie-trailer-box {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+    .movie-credits-watch-row {
+        flex-direction: column;
+    }
+}
+
+/* ================= СЕКЦІЯ КОМЕНТАРІВ НА СТОРІНЦІ ФІЛЬМУ ================= */
+.movie-comments-section {
+    width: 100%;
+    margin-top: 28px;
+    scroll-margin-top: 24px;
+}
+
+.movie-comments-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 41px;
+    padding: 0 20px;
+    background-color: var(--block-badge);
+    color: #FFFFFF;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.movie-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+    max-width: 1063px;
+}
+
+.movie-comment-textarea {
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 14px;
+    background-color: #FFFFFF;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: #000000;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.movie-comment-submit {
+    align-self: flex-start;
+    height: 36px;
+    padding: 0 18px;
+    background-color: var(--header-footer-bg);
+    color: #FFFFFF;
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.movie-comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 1063px;
+}
+
+.movie-comment-item {
+    background-color: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid #000000;
+    border-radius: 8px;
+    padding: 14px 16px;
+    scroll-margin-top: 90px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.movie-comment-item.is-highlighted {
+    border-color: #2F3EAF;
+    background-color: #F4F7FF;
+    box-shadow: 0 0 0 3px rgba(47, 62, 175, 0.28);
+}
+
+.movie-comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.movie-comment-author {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #292331;
+}
+
+.movie-comment-time {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: rgba(41, 35, 49, 0.6);
+}
+
+.movie-comment-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #292331;
+}

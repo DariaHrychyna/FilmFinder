@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Список фільмів добірки "STAR WARS"</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/collection.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="login.html">ОСОБИСТИЙ КАБІНЕТ</a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="get">
+                <input type="text" name="q" placeholder="Пошук...">
+                <button type="submit" aria-label="Пошук">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="collection-detail-page">
+        
+        <div class="collection-detail-layout">
+            <!-- Ліва панель мультифільтрів (перевикористовує стилі та рендер зі script.js) -->
+            <aside class="filters-panel">
+                <div class="filters-panel-header">
+                    <h2>Панель мультифільтрів</h2>
+                </div>
+                <div id="collectionFiltersBody"></div>
+            </aside>
+
+            <!-- Права частина: сортування на 16px над постерами + сітка 6x(153x230) -->
+            <!-- Права частина: сортування на 16px над постерами + сітка 6x(153x230) -->
+            <div class="collection-detail-content">
+                <h1 class="collection-page-heading" id="collectionPageHeading">Список фільмів добірки "STAR WARS"</h1>
+                <div class="collection-detail-toolbar">
+                    <div id="collectionSortContainer"></div>
+                </div>
+
+                <div class="collection-posters-grid" id="collectionPostersGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ’ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/collection.js"></script>
+</body>
+</html>

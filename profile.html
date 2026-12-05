@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Мій профіль</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="profile-page" data-active-section="overview">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="profile.html" class="nav-profile-link">
+                    <span class="nav-profile-bold">ОСОБИСТИЙ КАБІНЕТ</span>
+                    <span class="nav-profile-regular">користувача</span>
+                    <span class="nav-profile-bold">КВІТОСЛАВА</span>
+                </a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="GET">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Пошук...">
+                <button type="submit" title="Шукати">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-layout">
+        <!-- Спільна ліва панель профілю 330x659 (44px від хедеру) -->
+        <aside class="profile-sidebar" id="profileSidebar" aria-label="Меню профілю"></aside>
+
+        <!-- Правий контент: Мій профіль -->
+        <section class="profile-content">
+            <!-- Блок 1: Огляд активності -->
+            <div class="profile-block">
+                <div class="profile-section-heading-row">
+                    <div class="activity-heading-box">
+                        <h1 class="profile-section-title">Огляд активності</h1>
+                    </div>
+                    <img src="img/check.png" alt="Підтверджено" class="activity-check-icon">
+                </div>
+
+                <hr class="profile-divider-full">
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label-box">Кількість переглянутих фільмів</div>
+                        <div class="stat-value-box">20</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label-box">Кількість поставлених оцінок</div>
+                        <div class="stat-value-box">12</div>
+                    </div>
+                </div>
+
+                <hr class="profile-divider-subtle">
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label-box">Кількість збережених списків</div>
+                        <div class="stat-value-box">3</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label-box">Написано коментарів</div>
+                        <div class="stat-value-box">1</div>
+                    </div>
+                </div>
+
+                <hr class="profile-divider-full stats-bottom-divider">
+            </div>
+
+            <!-- Блок 2: Останні переглянуті фільми -->
+            <div class="profile-block last-watched-block">
+                <div class="last-watched-heading-row">
+                    <div class="last-watched-title-box">
+                        <h2 class="profile-section-title">Останні переглянуті фільми</h2>
+                    </div>
+                    <img src="img/last-watch.png" alt="Нещодавно переглянуті" class="last-watch-icon">
+                </div>
+
+                <div class="last-watched-grid" id="lastWatchedGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ'ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

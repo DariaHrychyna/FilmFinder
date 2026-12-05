@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Налаштування акаунту</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body class="profile-page" data-active-section="settings">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="profile.html" class="nav-profile-link">
+                    <span class="nav-profile-bold">ОСОБИСТИЙ КАБІНЕТ</span>
+                    <span class="nav-profile-regular">користувача</span>
+                    <span class="nav-profile-bold">КВІТОСЛАВА</span>
+                </a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="GET">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Пошук...">
+                <button type="submit" title="Шукати">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-layout">
+        <!-- Спільна ліва панель профілю 330x659 -->
+        <aside class="profile-sidebar" id="profileSidebar" aria-label="Меню профілю"></aside>
+
+        <!-- Правий контент: Налаштування акаунту -->
+        <section class="profile-content account-settings-section" aria-label="Налаштування акаунту">
+
+            <!-- 1. Особисті дані -->
+            <div class="acc-card acc-personal-card">
+                <div class="acc-card-header">
+                    <h1 class="acc-card-title">Особисті дані</h1>
+                    <span class="acc-header-icon acc-icon-data" aria-hidden="true">
+    <img src="img/data.png" alt="" width="26" height="32">
+</span>
+                </div>
+
+                <div class="acc-personal-body">
+                    <input type="text" class="acc-pill-input acc-username-input" id="accUsernameInput" placeholder="ім’я користувача" aria-label="Ім'я користувача">
+
+                    <div class="acc-pill-input acc-birthdate-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <input type="text" id="accBirthdateInput" placeholder="дата народження" aria-label="Дата народження">
+                    </div>
+
+                    <div class="acc-gender-dropdown" id="accGenderDropdown">
+                        <button type="button" class="acc-gender-btn" id="accGenderBtn" aria-expanded="false">
+                            <svg class="acc-gender-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                                <path d="M1.5 1.5L6 6L10.5 1.5" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span id="accGenderLabel">Стать</span>
+                        </button>
+                        <div class="acc-gender-menu" id="accGenderMenu" role="listbox">
+                            <button type="button" class="acc-gender-option" data-gender="Жіноча">Жіноча</button>
+                            <button type="button" class="acc-gender-option" data-gender="Чоловіча">Чоловіча</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Безпека -->
+            <div class="acc-card acc-security-card">
+                <div class="acc-card-header">
+                    <h2 class="acc-card-title">Безпека</h2>
+                    <span class="acc-header-icon acc-icon-secure" aria-hidden="true">
+                        <svg width="26" height="32" viewBox="0 0 26 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L23 6.2V15.2C23 22.4 18.7 27.6 13 30C7.3 27.6 3 22.4 3 15.2V6.2L13 2Z" fill="#3B4494" stroke="#32166C" stroke-width="1.5" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="acc-security-body">
+                    <div class="acc-security-left">
+                        <input type="email" class="acc-pill-input acc-sec-input" id="accEmailInput" placeholder="email" aria-label="Email">
+                        <input type="password" class="acc-pill-input acc-sec-input" id="accCurrentPassInput" placeholder="поточний пароль" aria-label="Поточний пароль">
+                    </div>
+
+                    <div class="acc-password-change-box">
+                        <p class="acc-password-hint">Для зміни пароля введіть свій поточний пароль</p>
+                        <div class="acc-password-fields-row">
+                            <input type="password" class="acc-pill-input acc-pass-change-input" id="accNewPassInput" placeholder="новий пароль" aria-label="Новий пароль">
+                            <input type="password" class="acc-pill-input acc-pass-change-input" id="accConfirmPassInput" placeholder="підтвердити новий пароль" aria-label="Підтвердити новий пароль">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Email-сповіщення -->
+            <div class="acc-card acc-notifications-card">
+                <div class="acc-card-header">
+                    <h2 class="acc-card-title">Email-сповіщення</h2>
+                    <span class="acc-header-icon acc-icon-email" aria-hidden="true">
+                        <img src="img/email.png" alt="" width="28" height="32">
+                    </span>
+                </div>
+
+                <div class="acc-notifications-body">
+                    <label class="acc-notif-row">
+                        <span class="acc-mini-switch">
+                            <input type="checkbox" class="acc-notif-checkbox" data-notif="genres" checked>
+                            <span class="acc-mini-slider"></span>
+                        </span>
+                        <span class="acc-notif-text">Сповіщати про нові фільми моїх улюблених жанрів</span>
+                    </label>
+
+                    <label class="acc-notif-row">
+                        <span class="acc-mini-switch">
+                            <input type="checkbox" class="acc-notif-checkbox" data-notif="franchises" checked>
+                            <span class="acc-mini-slider"></span>
+                        </span>
+                        <span class="acc-notif-text">Сповіщати про вихід нових частин із моїх улюблених франшиз</span>
+                    </label>
+
+                    <label class="acc-notif-row">
+                        <span class="acc-mini-switch">
+                            <input type="checkbox" class="acc-notif-checkbox" data-notif="releases" checked>
+                            <span class="acc-mini-slider"></span>
+                        </span>
+                        <span class="acc-notif-text">Сповіщати про вихід нових фільмів</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 4. Видалення акаунту -->
+            <div class="acc-card acc-delete-card">
+                <div class="acc-card-header">
+                    <h2 class="acc-card-title">Видалення акаунту</h2>
+                    <span class="acc-header-icon acc-icon-bin" aria-hidden="true">
+    <img src="img/bin.png" alt="" width="26" height="32">
+</span>
+                </div>
+
+                <div class="acc-delete-body">
+                    <p class="acc-delete-steps">
+                        1. Натисніть «Видалити акаунт»<br>
+                        2. Введіть слово ВИДАЛИТИ і підтвердіть.
+                    </p>
+
+                    <button type="button" class="acc-delete-btn" id="accDeleteOpenBtn">Видалити акаунт</button>
+
+                    <div class="acc-delete-confirm-box" id="accDeleteConfirmBox" hidden>
+                        <input type="text" class="acc-delete-confirm-input" id="accDeleteConfirmInput" placeholder="Введіть ВИДАЛИТИ">
+                        <button type="button" class="acc-delete-confirm-btn" id="accDeleteConfirmBtn">Підтвердити</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопка "Вихід" праворуч внизу -->
+            <div class="acc-logout-row">
+                <button type="button" class="acc-logout-btn" id="accLogoutBtn">
+                    <span>Вихід</span>
+                    <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M9 2H4C2.9 2 2 2.9 2 4V18C2 19.1 2.9 20 4 20H9" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M15 15.5L20 11L15 6.5" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 11H8.5" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ'ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

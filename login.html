@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Вхід</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="profile.html">ОСОБИСТИЙ КАБІНЕТ</a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="GET">
+                <input type="text" name="q" id="headerSearchInput" placeholder="Пошук...">
+                <button type="submit" title="Шукати">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeFilterToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-title-box">
+                <h1 class="auth-title">Вхід</h1>
+            </div>
+            <div class="auth-subtitle-box">
+                <p class="auth-subtitle">Вітаємо Вас на нашому сайті!</p>
+            </div>
+
+            <form class="auth-form" id="loginForm" novalidate>
+                <div class="auth-field-group email-group">
+                    <div class="auth-input-wrap">
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            class="auth-input"
+                            placeholder="Пошта"
+                            autocomplete="email"
+                        >
+                    </div>
+                    <div class="auth-error-msg" id="loginEmailError">Неправильний формат пошти</div>
+                </div>
+
+                <div class="auth-field-group password-group">
+                    <div class="auth-input-wrap has-eye">
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            class="auth-input"
+                            placeholder="Пароль"
+                            autocomplete="current-password"
+                        >
+                        <button
+                            type="button"
+                            class="eye-toggle-btn"
+                            data-target="loginPassword"
+                            data-open-src="img/eye-open.png"
+                            data-closed-src="img/eye-closed.png"
+                            aria-label="Показати або приховати пароль"
+                        >
+                            <img src="img/eye-open.png" alt="Показати пароль">
+                        </button>
+                    </div>
+                </div>
+
+                <a href="profile.html" class="auth-submit-btn" id="loginSubmitBtn">Увійти</a>
+            </form>
+
+            <p class="auth-social-label">Або увійти за допомогою:</p>
+
+            <div class="auth-social-row">
+                <button
+                    type="button"
+                    class="social-img-btn"
+                    data-default-src="img/google.png"
+                    data-active-src="img/google-active.png"
+                    aria-label="Увійти через Google"
+                >
+                    <img src="img/google.png" alt="Google">
+                </button>
+
+                <button
+                    type="button"
+                    class="social-img-btn"
+                    data-default-src="img/apple.png"
+                    data-active-src="img/apple-active.png"
+                    aria-label="Увійти через Apple"
+                >
+                    <img src="img/apple.png" alt="Apple">
+                </button>
+
+                <button
+                    type="button"
+                    class="social-img-btn"
+                    data-default-src="img/fb.png"
+                    data-active-src="img/fb-active.png"
+                    aria-label="Увійти через Facebook"
+                >
+                    <img src="img/fb.png" alt="Facebook">
+                </button>
+            </div>
+
+            <hr class="auth-divider">
+
+            <div class="auth-bottom-links">
+                <div class="auth-link-row">
+                    <span class="auth-prompt-box">Ще не зареєстровані?</span>
+                    <a href="register.html" class="auth-action-link">Реєстрація</a>
+                </div>
+                <div class="auth-link-row">
+                    <span class="auth-prompt-box">Забули пароль?</span>
+                    <span class="auth-action-link auth-action-static">Відновити пароль</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ'ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

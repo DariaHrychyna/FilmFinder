@@ -1,0 +1,353 @@
+.auth-main {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 80px;
+    padding-bottom: 56px;
+    box-sizing: border-box;
+}
+
+.auth-container {
+    width: 507px;
+    max-width: calc(100% - 32px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Заголовок (507x54, Inter Bold 36) */
+.auth-title-box {
+    width: 507px;
+    max-width: 100%;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #000000;
+    text-align: center;
+}
+
+/* Підзаголовок одразу під заголовком (507x26, Inter Regular 16) */
+.auth-subtitle-box {
+    width: 507px;
+    max-width: 100%;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #000000;
+    text-align: center;
+}
+
+/* Форма */
+.auth-form {
+    width: 507px;
+    max-width: 100%;
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-field-group {
+    width: 100%;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.auth-field-group.email-group {
+    margin-bottom: 0;
+}
+
+.auth-field-group.email-group + .auth-field-group {
+    margin-top: 15px;
+}
+
+.auth-input-wrap {
+    position: relative;
+    width: 507px;
+    max-width: 100%;
+    height: 54px;
+    border-radius: 100px;
+    border: 1px solid #000000;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 0;
+}
+
+.auth-input-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 100px;
+    padding: 3px;
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+    z-index: 1;
+}
+
+.auth-input-wrap:hover::before {
+    opacity: 1;
+}
+
+.auth-input-wrap:hover {
+    border: 3px solid transparent;
+    background:
+        linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+        linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%) border-box;
+    box-shadow: none;
+}
+
+.auth-input-wrap.invalid {
+    box-shadow: inset 0 0 0 2px #D32F2F;
+}
+
+.auth-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    border-radius: 100px;
+    padding: 0 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000000;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.auth-input-wrap.has-eye .auth-input {
+    padding-right: 58px;
+}
+
+.auth-input::placeholder {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* Повідомлення про неправильний формат пошти */
+.auth-error-msg {
+    display: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #D32F2F;
+    padding: 4px 0 6px 20px;
+}
+
+.auth-error-msg.visible {
+    display: block;
+}
+
+/* Кнопка ока (рамка 24x24, відступи 15 зверху/знизу, 20 справа) */
+.eye-toggle-btn {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    bottom: 15px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.eye-toggle-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Головна кнопка Увійти / Створити акаунт (507x54, #1756AE, через 30px) */
+.auth-submit-btn {
+    margin-top: 15px; /* 15px від .auth-field-group (який вже має 15px margin-bottom) = 30px після останнього поля */
+    width: 507px;
+    max-width: 100%;
+    height: 54px;
+    border-radius: 100px;
+    background-color: #1756AE;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+    transition: transform var(--ease-anim), box-shadow var(--ease-anim);
+}
+
+.auth-submit-btn:hover {
+    background: linear-gradient(90deg, #AB72FA 0%, #5B4DA4 50%, #0D294F 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-color: #000000;
+}
+
+/* "Або увійти за допомогою:" через 17px після кнопки */
+.auth-social-label {
+    margin-top: 17px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #000000;
+    text-align: center;
+}
+
+/* Ряд кнопок соцмереж (153x57) через 17px */
+.auth-social-row {
+    margin-top: 17px;
+    width: 507px;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.social-img-btn {
+    width: 153px;
+    height: 57px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 100px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform var(--ease-anim);
+}
+
+.social-img-btn img {
+    width: 153px;
+    height: 57px;
+    object-fit: cover;
+    display: block;
+}
+
+.social-img-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Розділова лінія 507x0, чорний контур 1px, по центру */
+.auth-divider {
+    width: 507px;
+    max-width: 100%;
+    height: 0;
+    border: none;
+    border-top: 1px solid #000000;
+    margin: 25px auto 0 auto;
+}
+
+/* Нижні рядки: через 25px після лінії, по центру всієї форми */
+.auth-bottom-links {
+    margin-top: 25px;
+    width: 507px;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-link-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.auth-prompt-box {
+    width: 179px;
+    min-height: 37px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: right;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #000000;
+    flex-shrink: 0;
+}
+
+.auth-action-link {
+    min-width: 130px;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #000000;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-action-static {
+    cursor: default;
+}
+
+@media (max-width: 560px) {
+    .auth-main {
+        padding-top: 64px;
+    }
+
+    .auth-social-row {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .auth-link-row {
+        flex-wrap: wrap;
+    }
+
+    .auth-prompt-box {
+        width: auto;
+        min-height: 28px;
+    }
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmFinder — Зоряні війни: Епізод I - Прихована загроза</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/movie.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo-link">
+                <img src="img/logo.png" alt="FilmFinder">
+            </a>
+
+            <nav class="main-nav">
+                <a href="catalog.html">КАТАЛОГ</a>
+                <a href="collections.html">ДОБІРКИ ТА<br>РЕКОМЕНДАЦІЇ</a>
+                <a href="login.html">ОСОБИСТИЙ КАБІНЕТ</a>
+            </nav>
+
+            <form class="header-search-form" action="search.html" method="get">
+                <input type="text" name="q" placeholder="Пошук...">
+                <button type="submit" aria-label="Пошук">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="filter-toggle-wrap">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="safeModeToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span class="toggle-label">БЕЗ НАСИЛЛЯ<br>ТА ЖАХІВ</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="movie-page-container">
+        <!-- Верхній заголовок + аудіодоріжка -->
+        <div class="movie-top-header">
+            <div class="movie-title-block">
+                <h1 id="movieTitle">Зоряні війни: Епізод I - Прихована загроза</h1>
+                <div class="movie-orig-title" id="movieOrigTitle">Star Wars: Episode I - The Phantom Menace</div>
+                <div class="movie-year-duration">
+                    <span id="movieYear">1999</span>
+                    <span id="movieDuration">2 год 16 хв</span>
+                </div>
+            </div>
+
+            <div class="movie-audio-badge">
+                <svg width="36" height="30" viewBox="0 0 25 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="movieUaSpeakerClip">
+                            <path d="M2 7H6.5L12 2.5V17.5L6.5 13H2V7Z"/>
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#movieUaSpeakerClip)">
+                        <rect x="0" y="0" width="14" height="10" fill="#0057B7"/>
+                        <rect x="0" y="10" width="14" height="10" fill="#FFD700"/>
+                    </g>
+                    <path d="M2 7H6.5L12 2.5V17.5L6.5 13H2V7Z" stroke="#000000" stroke-width="1" stroke-linejoin="round"/>
+                    <path d="M15.5 6.5C16.8 7.8 16.8 12.2 15.5 13.5" stroke="#000000" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M18.8 3.8C21.2 6.8 21.2 13.2 18.8 16.2" stroke="#000000" stroke-width="1" stroke-linecap="round"/>
+                    </svg>
+                <span>Є українська аудіодоріжка</span>
+            </div>
+        </div>
+
+        <!-- Основна зона: постер + трейлер + сайдбар праворуч -->
+        <div class="movie-main-grid">
+            <div class="movie-left-area">
+                <div class="movie-media-row">
+                    <!-- Постер 330x495 -->
+                    <div class="movie-poster-box">
+                        <img id="moviePosterImg" src="img/sw-1.webp" alt="Зоряні війни: Епізод I - Прихована загроза">
+                    </div>
+
+                    <!-- Трейлер 880x495 -->
+                    <div class="movie-trailer-box">
+                        <img id="trailerFrameImg" class="movie-trailer-img" src="img/trailer.png" alt="Трейлер">
+
+                        <!-- Спадний список "Інші трейлери та тизери" 224x27 -> 224x96 -->
+                        <div class="trailers-dropdown" id="trailersDropdown">
+                            <button type="button" class="trailers-dropdown-btn" id="trailersDropdownBtn">
+                                <svg class="trailers-chevron" viewBox="0 0 12 8" fill="none">
+                                    <path d="M1 1.5L6 6.5L11 1.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span>Інші трейлери та тизери</span>
+                            </button>
+                            <div class="trailers-dropdown-menu" id="trailersDropdownMenu">
+                                <button type="button" class="trailer-option active" data-trailer="Офіційний трейлер">
+                                    <svg class="trailer-check-icon" viewBox="0 0 12 8" fill="none">
+                                        <path d="M1 4L4.5 7L11 1" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Офіційний трейлер</span>
+                                </button>
+                                <button type="button" class="trailer-option" data-trailer="Тизер-трейлер (1998)">
+                                    <svg class="trailer-check-icon" viewBox="0 0 12 8" fill="none">
+                                        <path d="M1 4L4.5 7L11 1" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span>Тизер-трейлер (1998)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Кнопка Play / Pause -->
+                        <button type="button" class="trailer-play-btn" id="trailerPlayBtn" aria-label="Відтворити або призупинити трейлер">
+                            <img id="trailerPlayIcon" src="img/start.png" alt="Відтворити">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Кнопки дій: Додати до списку (241x34) + Позначити як переглянуте -->
+                <div class="movie-actions-bar">
+                    <div class="movie-list-dropdown" id="movieListDropdown">
+                        <button type="button" class="movie-list-btn" id="movieListBtn">
+                            <span style="font-size: 22px; font-weight: 400; line-height: 1;">+</span>
+                            <span>Додати до списку</span>
+                            <svg width="14" height="8" viewBox="0 0 14 8" fill="none">
+                                <path d="M1 1L7 7L13 1" stroke="#000000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="movie-list-menu" id="movieListMenu">
+                            <div class="movie-list-items" id="movieListItems">
+                                <button type="button" class="movie-list-option" data-list="Хочу переглянути">Хочу переглянути</button>
+                                <button type="button" class="movie-list-option" data-list="Для сімейного перегляду">Для сімейного перегляду</button>
+                            </div>
+
+                            <form class="movie-list-new-form" id="movieListNewForm">
+                                <input type="text" id="movieListNewInput" placeholder="Назва списку...">
+                                <button type="submit">ОК</button>
+                            </form>
+
+                            <button type="button" class="movie-list-create-btn" id="movieListCreateBtn">
+                                <span style="font-size: 22px; font-weight: 700; line-height: 1;">+</span>
+                                <span>Створити новий список</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="watched-btn" id="watchedBtn">
+                        <svg width="24" height="16" viewBox="0 0 24 16" fill="none">
+                            <path d="M1.5 8C3.8 3.5 7.6 1.5 12 1.5C16.4 1.5 20.2 3.5 22.5 8C20.2 12.5 16.4 14.5 12 14.5C7.6 14.5 3.8 12.5 1.5 8Z" stroke="#000000" stroke-width="1.8"/>
+                            <circle cx="12" cy="8" r="3" stroke="#000000" stroke-width="1.8"/>
+                        </svg>
+                        <span id="watchedBtnText">Позначити як переглянуте</span>
+                    </button>
+                </div>
+
+                <!-- Опис фільму (Roboto 20) -->
+                <p class="movie-synopsis" id="movieSynopsis">
+                    Двоє джедаїв вириваються з ворожої блокади, щоб знайти союзників, і зустрічають хлопчика, який може принести баланс Сили, але давно сплячі ситхи повертаються, щоб повернути собі колишню славу.
+                </p>
+            </div>
+
+            <!-- Права колонка: Прапор США + Рейтинги (120x60) + Жанри (110x40) -->
+            <aside class="movie-right-sidebar">
+                <div class="country-flag-box" title="США">
+    <svg viewBox="0 0 120 64" preserveAspectRatio="none">
+        <rect x="-1" y="0" width="122" height="64" fill="#FFFFFF"/>
+        <g fill="#B22234">
+            <rect x="-1" y="0" width="122" height="5"/>
+            <rect x="-1" y="10" width="122" height="5"/>
+            <rect x="-1" y="20" width="122" height="5"/>
+            <rect x="-1" y="30" width="122" height="5"/>
+            <rect x="-1" y="40" width="122" height="5"/>
+            <rect x="-1" y="50" width="122" height="5"/>
+            <rect x="-1" y="59" width="122" height="5"/>
+        </g>
+        <rect x="-1" y="0" width="53" height="35" fill="#3C3B6E"/>
+        <g fill="#FFFFFF">
+            <circle cx="8" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="28" cy="6" r="1.4"/><circle cx="38" cy="6" r="1.4"/><circle cx="46" cy="6" r="1.4"/>
+            <circle cx="13" cy="12" r="1.4"/><circle cx="23" cy="12" r="1.4"/><circle cx="33" cy="12" r="1.4"/><circle cx="43" cy="12" r="1.4"/>
+            <circle cx="8" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/><circle cx="28" cy="18" r="1.4"/><circle cx="38" cy="18" r="1.4"/><circle cx="46" cy="18" r="1.4"/>
+            <circle cx="13" cy="24" r="1.4"/><circle cx="23" cy="24" r="1.4"/><circle cx="33" cy="24" r="1.4"/><circle cx="43" cy="24" r="1.4"/>
+            <circle cx="8" cy="30" r="1.4"/><circle cx="18" cy="30" r="1.4"/><circle cx="28" cy="30" r="1.4"/><circle cx="38" cy="30" r="1.4"/><circle cx="46" cy="30" r="1.4"/>
+        </g>
+    </svg>
+</div>
+
+                <!-- Загальний рейтинг 120x60 -->
+                <div class="rating-card">
+                    <div class="rating-card-title">Рейтинг</div>
+                    <div class="rating-card-value">
+                        <svg class="rating-star-svg" viewBox="0 0 24 24">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#FFD700" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="avgRatingText">4.5/5</span>
+                    </div>
+                </div>
+
+                <!-- Мій рейтинг 120x60 -->
+                <div class="rating-card my-rating-card" id="myRatingTrigger" title="Натисніть, щоб оцінити">
+                    <div class="rating-card-title">Мій рейтинг</div>
+                    <div class="rating-card-value">
+                        <svg class="rating-star-svg" viewBox="0 0 24 24">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#FFD700" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
+                        </svg>
+                        <span id="myRatingText">5/5</span>
+                    </div>
+                </div>
+
+                <!-- Попап оцінювання -->
+                <div class="rating-popup" id="ratingPopup">
+                    <div class="rating-popup-title">Зоряні війни: Епізод I - Прихована загроза</div>
+                    <div class="rating-stars-row" id="ratingStarsRow">
+                        <button type="button" class="vote-star-btn" data-star="1" aria-label="1 зірка">
+                            <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="vote-star-btn" data-star="2" aria-label="2 зірки">
+                            <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="vote-star-btn" data-star="3" aria-label="3 зірки">
+                            <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="vote-star-btn" data-star="4" aria-label="4 зірки">
+                            <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/></svg>
+                        </button>
+                        <button type="button" class="vote-star-btn" data-star="5" aria-label="5 зірок">
+                            <svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke-linejoin="round"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" class="vote-submit-btn" id="voteSubmitBtn">Проголосувати</button>
+                </div>
+
+                <!-- Жанри / теги 110x40 -->
+                <a href="catalog.html" class="sidebar-genre-chip">Зоряні війни</a>
+                <a href="catalog.html" class="sidebar-genre-chip">Пригоди</a>
+                <a href="catalog.html" class="sidebar-genre-chip">Фентезі</a>
+                <a href="catalog.html" class="sidebar-genre-chip">Наукова Фантастика</a>
+                <a href="catalog.html" class="sidebar-genre-chip">Бойовик</a>
+                <a href="catalog.html" class="sidebar-genre-chip">Lucasfilm</a>
+            </aside>
+        </div>
+
+        <!-- Режисер/Сценарист/Актори (1063x135) + Де подивитися (241x137) -->
+        <div class="movie-credits-watch-row">
+            <div class="movie-credits-box">
+                <div class="credit-row">
+                    <span class="credit-label">Режисер:</span>
+                    <span class="credit-value">Джордж Лукас</span>
+                </div>
+                <div class="credit-row">
+                    <span class="credit-label">Сценарист:</span>
+                    <span class="credit-value">Джордж Лукас</span>
+                </div>
+                <div class="credit-row">
+                    <span class="credit-label">Актори:</span>
+                    <span class="credit-value">Юен Макгрегор, Ліам Нісон, Наталі Портман, Джейк Ллойд ...</span>
+                </div>
+            </div>
+
+            <div class="where-to-watch-box">
+                <div class="where-title">Де подивитися:</div>
+                <div class="watch-platform-item">
+                    <img src="img/megogo.png" alt="MEGOGO">
+                    <div class="watch-platform-info">
+                        <span class="watch-platform-name">MEGOGO</span>
+                        <span class="watch-platform-sub">Підписка</span>
+                    </div>
+                </div>
+                <div class="watch-platform-item">
+                    <img src="img/appletv.png" alt="Apple TV">
+                    <div class="watch-platform-info">
+                        <span class="watch-platform-name">Apple TV</span>
+                        <span class="watch-platform-sub">Оренда</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секція "СХОЖІ ФІЛЬМИ ТА ФРАНШИЗИ" -->
+        <section class="similar-section">
+            <div class="similar-header-row">
+                <div class="similar-badge">СХОЖІ ФІЛЬМИ ТА ФРАНШИЗИ</div>
+                <div class="similar-scroll-arrows">
+                    <button type="button" class="scroll-arrow-btn" id="similarPrevBtn" aria-label="Прокрутити вліво">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+                            <path d="M13 3L4 12L13 21" stroke="#000000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button type="button" class="scroll-arrow-btn" id="similarNextBtn" aria-label="Прокрутити вправо">
+                        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+                            <path d="M3 3L12 12L3 21" stroke="#000000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="similar-posters-track" id="similarPostersTrack"></div>
+        </section>
+
+        <!-- Секція коментарів до фільму -->
+        <section class="movie-comments-section" id="movieCommentsSection" aria-label="Коментарі до фільму">
+            <div class="movie-comments-badge">КОМЕНТАРІ</div>
+
+            <form class="movie-comment-form" id="movieCommentForm">
+                <textarea
+                    class="movie-comment-textarea"
+                    id="movieCommentInput"
+                    placeholder="Напишіть свій коментар про фільм..."
+                ></textarea>
+                <button type="submit" class="movie-comment-submit">Додати коментар</button>
+            </form>
+
+            <div class="movie-comments-list" id="movieCommentsList"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="contact.html">ЗВ’ЯЗАТИСЯ З НАМИ</a>
+            <a href="about.html">ПРО НАС</a>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/movie.js"></script>
+</body>
+</html>
